@@ -1,0 +1,20 @@
+START
+    DECLARE gpa AS REAL
+    DECLARE satScore AS INTEGER
+    DECLARE actScore AS INTEGER
+    DISPLAY "Enter your GPA: "
+    INPUT gpa
+    DISPLAY "Enter your SAT score (enter 0 if you did not take it): "
+    INPUT satScore
+    DISPLAY "Enter your ACT score (enter 0 if you did not take it): "
+    INPUT actScore
+    DISPLAY "--- Student Scores ---"
+    DISPLAY "GPA: ", gpa
+    DISPLAY "SAT Score: ", satScore
+    DISPLAY "ACT Score: ", actScore
+    IF (gpa >= 3.5) AND (satScore >= 1200 OR actScore >= 25) THEN
+        DISPLAY "Congratulations! You qualify for the scholarship."
+    ELSE
+        DISPLAY "Sorry, you do not qualify for the scholarship."
+    END IF
+END
