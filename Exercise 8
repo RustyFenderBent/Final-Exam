@@ -1,0 +1,41 @@
+START
+    DISPLAY "Enter a sentence or phrase: "
+    INPUT userPhrase
+    SET charCountNoSpaces = 0
+    SET wordCount = 0
+    SET inWord = FALSE
+    SET cleanedPhrase = ""
+    FOR i = 0 TO LENGTH(userPhrase) - 1
+        SET currentChar = userPhrase[i]
+        IF currentChar != " " THEN
+            SET charCountNoSpaces = charCountNoSpaces + 1
+            IF inWord == FALSE THEN
+                SET wordCount = wordCount + 1
+                SET inWord = TRUE
+            END IF
+        ELSE
+            SET inWord = FALSE
+        END IF
+        IF IS_ALPHANUMERIC(currentChar) THEN
+            SET cleanedPhrase = cleanedPhrase + TO_LOWERCASE(currentChar)
+        END IF
+    END FOR
+    SET isPalindrome = TRUE
+    SET leftIndex = 0
+    SET rightIndex = LENGTH(cleanedPhrase) - 1
+    WHILE leftIndex < rightIndex
+        IF cleanedPhrase[leftIndex] != cleanedPhrase[rightIndex] THEN
+            SET isPalindrome = FALSE
+            BREAK
+        END IF
+        SET leftIndex = leftIndex + 1
+        SET rightIndex = rightIndex - 1
+    END WHILE
+    DISPLAY "Characters (excluding spaces): " + charCountNoSpaces
+    DISPLAY "Word count: " + wordCount
+    IF isPalindrome == TRUE THEN
+        DISPLAY "Is it a palindrome? Yes"
+    ELSE
+        DISPLAY "Is it a palindrome? No"
+    END IF
+END
