@@ -1,0 +1,24 @@
+START
+    DECLARE numStudents AS INTEGER
+    DECLARE score AS FLOAT
+    DECLARE totalScore AS FLOAT = 0
+    DECLARE highScorers AS INTEGER = 0
+    DECLARE averageScore AS FLOAT
+    PRINT "Enter the number of students in the class: "
+    INPUT numStudents
+    IF numStudents <= 0 THEN
+        PRINT "Invalid number of students. Program ending."
+    ELSE
+        FOR i = 1 TO numStudents DO
+            PRINT "Enter score for student ", i, " (0-100): "
+            INPUT score
+            totalScore = totalScore + score
+            IF score >= 90 THEN
+                highScorers = highScorers + 1
+            END IF
+        END FOR
+        averageScore = totalScore / numStudents
+        PRINT "Class Average Score: ", averageScore
+        PRINT "Number of students who scored 90 or above: ", highScorers
+    END IF
+END
