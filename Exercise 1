@@ -1,0 +1,18 @@
+START
+    CONSTANT TAX_RATE = 0.08
+    DECLARE numItems AS INTEGER
+    DECLARE pricePerItem AS REAL
+    DECLARE subtotal AS REAL
+    DECLARE salesTax AS REAL
+    DECLARE total AS REAL
+    DISPLAY "Enter the number of items purchased: "
+    INPUT numItems
+    DISPLAY "Enter the price per item: "
+    INPUT pricePerItem
+    SET subtotal = numItems * pricePerItem
+    SET salesTax = subtotal * TAX_RATE
+    SET total = subtotal + salesTax
+    DISPLAY "Subtotal: $" + FORMAT(subtotal, "0.00")
+    DISPLAY "Sales Tax (8%): $" + FORMAT(salesTax, "0.00")
+    DISPLAY "Total: $" + FORMAT(total, "0.00")
+END
