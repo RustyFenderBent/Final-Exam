@@ -1,0 +1,59 @@
+Module Main()
+    Declare Integer choice = 0
+    Declare Real radius, length, width, base, height, area
+    While choice != 4
+        Call DisplayMenu()
+        Display "Enter your choice (1-4): "
+        Input choice
+        While choice < 1 OR choice > 4
+            Display "Invalid choice. Please enter a number between 1 and 4: "
+            Input choice
+        End While
+        Select choice
+            Case 1:
+                Display "Enter the radius of the circle: "
+                Input radius
+                Set area = CalculateCircleArea(radius)
+                Display "The area of the circle is: ", area
+            Case 2:
+                Display "Enter the length of the rectangle: "
+                Input length
+                Display "Enter the width of the rectangle: "
+                Input width
+                Set area = CalculateRectangleArea(length, width)
+                Display "The area of the rectangle is: ", area
+            Case 3:
+                Display "Enter the base of the triangle: "
+                Input base
+                Display "Enter the height of the triangle: "
+                Input height
+                Set area = CalculateTriangleArea(base, height)
+                Display "The area of the triangle is: ", area
+            Case 4:
+                Display "Exiting the program. Goodbye!"
+        End Select
+    End While
+End Module
+Module DisplayMenu()
+    Display "--- Shape Area Calculator ---"
+    Display "1. Calculate the area of a circle"
+    Display "2. Calculate the area of a rectangle"
+    Display "3. Calculate the area of a triangle"
+    Display "4. Exit the program"
+End Module
+Function Real CalculateCircleArea(Real radius)
+    Constant Real PI = 3.14159
+    Declare Real area
+    Set area = PI * (radius * radius)
+    Return area
+End Function
+Function Real CalculateRectangleArea(Real length, Real width)
+    Declare Real area
+    Set area = length * width
+    Return area
+End Function
+Function Real CalculateTriangleArea(Real base, Real height)
+    Declare Real area
+    Set area = 0.5 * base * height
+    Return area
+End Function
