@@ -1,0 +1,47 @@
+Class InventoryItem
+    Private String itemName
+    Private Integer quantity
+    Private Real price
+    Public Module InventoryItem(String name, Integer qty, Real itemPrice)
+        Set itemName = name
+        Set quantity = qty
+        Set price = itemPrice
+    End Module
+    Public Function String getItemName()
+        Return itemName
+    End Function
+    Public Function Integer getQuantity()
+        Return quantity
+    End Function
+    Public Function Real getPrice()
+        Return price
+    End Function
+    Public Module setQuantity(Integer newQuantity)
+        If newQuantity >= 0 Then
+            Set quantity = newQuantity
+        Else
+            Display "Error: Quantity cannot be negative."
+        End If
+    End Module
+    Public Function Real calculateValue()
+        Return quantity * price
+    End Function
+    Public Module displayItem()
+        Declare Real totalValue = calculateValue()
+        Display "Item Name: ", itemName
+        Display "Quantity: ", quantity
+        Display "Price: $", price
+        Display "Total Value: $", totalValue
+    End Module
+End Class
+
+Module Main()
+    Declare InventoryItem item1 = New InventoryItem("Wireless Mouse", 15, 24.99)
+    Declare InventoryItem item2 = New InventoryItem("Mechanical Keyboard", 8, 79.50)
+    Display "Initial Inventory"
+    Call item1.displayItem()
+    Call item2.displayItem()
+    Display "Updating Stock for Wireless Mouse"
+    Call item1.setQuantity(22)
+    Call item1.displayItem()
+End Module
