@@ -1,0 +1,33 @@
+START
+    DECLARE prices[10] AS REAL
+    DECLARE sum AS REAL = 0.0
+    DECLARE average AS REAL
+    DECLARE highest AS REAL
+    DECLARE lowest AS REAL
+    DECLARE i AS INTEGER
+    FOR i = 0 TO 9 DO
+        DISPLAY "Enter price for product ", (i + 1), ": "
+        INPUT prices[i]
+        sum = sum + prices[i]
+    END FOR
+    highest = prices[0]
+    lowest = prices[0]
+    FOR i = 1 TO 9 DO
+        IF prices[i] > highest THEN
+            highest = prices[i]
+        END IF
+        IF prices[i] < lowest THEN
+            lowest = prices[i]
+        END IF
+    END FOR
+    average = sum / 10.0
+    DISPLAY "Highest price: $", highest
+    DISPLAY "Lowest price: $", lowest
+    DISPLAY "Average price: $", average
+    DISPLAY "Prices greater than the average:"
+    FOR i = 0 TO 9 DO
+        IF prices[i] > average THEN
+            DISPLAY "$", prices[i]
+        END IF
+    END FOR
+END
