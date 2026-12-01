@@ -1,0 +1,23 @@
+START
+    DECLARE inputFile AS File
+    DECLARE outputFile AS File
+    DECLARE studentName AS String
+    DECLARE upperName AS String
+    DECLARE studentCount AS Integer
+    SET studentCount = 0
+    OPEN "classlist.txt" FOR INPUT AS inputFile
+    OPEN "roster.txt" FOR OUTPUT AS outputFile
+    WRITE "Class Roster" TO outputFile
+    WHILE NOT EOF(inputFile) DO
+        READ LINE FROM inputFile INTO studentName
+        IF TRIM(studentName) != "" THEN
+            SET studentCount = studentCount + 1
+            SET upperName = TO_UPPERCASE(studentName)
+            WRITE upperName TO outputFile
+        END IF
+    END WHILE
+    CLOSE inputFile
+    CLOSE outputFile
+    DISPLAY "Total number of students: " + studentCount
+END
+
