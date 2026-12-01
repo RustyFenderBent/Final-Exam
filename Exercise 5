@@ -1,0 +1,11 @@
+START
+    DECLARE courseNumber AS INTEGER
+    DISPLAY "Enter a valid course number (an even integer between 1000 and 9999): "
+    INPUT courseNumber
+    WHILE (courseNumber < 1000 OR courseNumber > 9999 OR courseNumber MOD 2 != 0) DO
+        DISPLAY "Invalid input. Course number must be an even integer between 1000 and 9999."
+        DISPLAY "Please enter a valid course number: "
+        INPUT courseNumber
+    END WHILE
+    DISPLAY "Course number " + courseNumber + " is valid and has been accepted."
+END
